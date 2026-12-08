@@ -31,8 +31,16 @@ All source checksums are in `scripts/fetch-sources.sh`:
 ## Reproduce
 
 ```sh
-scripts/fetch-sources.sh && scripts/build-all.sh   # then compare out/ against SHA256SUMS
+scripts/fetch-sources.sh && scripts/build-all.sh   # output in ./out
 ```
+
+This rebuilds from the same pinned sources with the same compilers and options. Byte-identical
+output has **not** been verified: the toolchains may embed timestamps, so a rebuild can differ
+from `SHA256SUMS` and still be correct. `build-all.sh` checks what matters on the device (no FPU
+instructions, the SONAMEs, and the 615 required OpenSSL symbols).
+
+The exact source tarballs used are also attached to the
+[`v2026.12.07` release](https://github.com/rainlake/rainmachine-mini8-hardening/releases/tag/v2026.12.07).
 
 The Zig and gcc builds are not guaranteed to be bit-for-bit reproducible across hosts.
 `build-all.sh` re-runs the FPU, SONAME and symbol checks on whatever it produces.

@@ -106,9 +106,14 @@ behind it, and how to roll back.
 The scripts and docs in this repo are MIT-licensed (see `LICENSE`). The binaries in `binaries/`
 are built unmodified from upstream sources, except for one one-line default change in dropbear
 described in [binaries/README.md](binaries/README.md). They remain under their own licenses:
-dnsmasq GPL-2.0, dropbear MIT-style, OpenSSL the OpenSSL/SSLeay license (`licenses/`). The
-complete corresponding source is the upstream tarballs named in `scripts/fetch-sources.sh`
-plus the build scripts here.
+dnsmasq GPL-2.0, dropbear MIT-style, OpenSSL the OpenSSL/SSLeay license (`licenses/`).
+
+**Corresponding source:** the exact tarballs the binaries were built from (dnsmasq, dropbear,
+OpenSSL and the Debian patch set, each matching the SHA-256 pinned in
+`scripts/fetch-sources.sh`) are attached to the
+[`v2026.12.07` release](https://github.com/rainlake/rainmachine-mini8-hardening/releases/tag/v2026.12.07).
+Together with the build scripts in this repo, they are the complete corresponding source. The
+only source change, to dropbear, is the `sed` in `scripts/build-static.sh`.
 
 RainMachine is a trademark of Green Electronics LLC. This project is not affiliated with or
 endorsed by them.
