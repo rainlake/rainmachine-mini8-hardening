@@ -1,0 +1,8 @@
+# downloaded sources and local build output
+/dl/
+/out/
+# never commit device backups: they contain wifi passphrases, host keys, hashes
+*.bin
+*.tar
+backups/
+proc-mtd.txt
