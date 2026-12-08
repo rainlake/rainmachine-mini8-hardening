@@ -41,7 +41,9 @@ integration all kept working.
 - **The kernel** (3.10.32) and **Python 2.7.3**. A newer kernel would need the four closed
   driver modules reimplemented; see [docs/reverse-engineering.md](docs/reverse-engineering.md).
 - dnsmasq still answers recursive DNS to the LAN, as stock does. It's no longer exploitable
-  that way, but you can firewall port 53 to the device if nothing needs it.
+  that way, but you can firewall port 53 to the device if nothing needs it. **Don't remove
+  dnsmasq**: it is the device's own resolver and the DHCP server for setup mode
+  ([findings](docs/findings.md#what-dnsmasq-is-for-dont-remove-it)).
 
 ## Quick start
 

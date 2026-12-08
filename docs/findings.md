@@ -55,6 +55,21 @@ modules. See [reverse-engineering.md](reverse-engineering.md).
 | (none) | `sprinklerDaemonLinux 18080` | cloud client; calls `https://%s:8000/getCerts` |
 | (none) | `rainmachine-watchdog` | polls `127.0.0.1:18080/api/apiVer` every 20 s, with a 180 s timeout |
 
+### What dnsmasq is for (don't remove it)
+
+- **It is the device's own resolver.** `/etc/resolv.conf` points to `127.0.0.1`, and dnsmasq
+  forwards to the upstream from `/tmp/resolv.conf.auto`. The cloud client, weather and time
+  lookups go through it.
+- **In normal wifi-client mode it serves no DHCP.** `dhcp.lan` names `wlan0`, but `wlan0` is
+  itself a DHCP client, so nothing listens on port 67.
+- **It is the DHCP server for setup mode.** The app (`RMOSGlue/OpenWRT/rmWirelessOpenWRT.pyc`,
+  `setOpenAPMode`) turns `wlan0` into an open access point at a static `192.168.13.1` for first
+  setup or after a wifi reset, and dnsmasq gives the phone its address. Remove dnsmasq and
+  wifi recovery needs a serial console.
+- Its recursive DNS on port 53 to the LAN is not needed by anything. With 2.93 that is no
+  longer exploitable. If you want it closed, firewall port 53 on `wlan0`, but keep port 67 and
+  the loopback resolver.
+
 `/etc/rc.d/S50telnet` exists, but nothing listens on 23: a 2015 vendor commit removed the
 port binding.
 
